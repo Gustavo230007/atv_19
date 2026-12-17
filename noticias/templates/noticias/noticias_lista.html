@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Notícias | Portal Escolar{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Atualizações</p>
+    <h1>Notícias</h1>
+    <p class="subtitle">Acompanhe as notícias cadastradas no portal.</p>
+</section>
+
+{% if noticias %}
+<div class="news-list">
+    {% for noticia in noticias %}
+    <article class="news-card">
+        <h2>{{ noticia.titulo }}</h2>
+        <p class="news-category">Categoria: {{ noticia.categoria.nome }}</p>
+        <p class="news-text">{{ noticia.texto|truncatewords:35 }}</p>
+        <div class="tag-list" aria-label="Tags da notícia">
+            {% for tag in noticia.tags.all %}
+            <span class="tag">{{ tag.nome }}</span>
+            {% empty %}
+            <span class="muted">Sem tags</span>
+            {% endfor %}
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty-state">Nenhuma notícia cadastrada.</p>
+{% endif %}
+{% endblock %}

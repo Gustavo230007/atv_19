@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Portal Escolar{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="brand" href="{% url 'noticias:lista_noticias' %}">Portal Escolar</a>
+            <nav class="main-nav" aria-label="Navegação principal">
+                <a href="{% url 'noticias:lista_noticias' %}">Notícias</a>
+                <a href="{% url 'categorias:lista_categorias' %}">Categorias</a>
+                <a href="{% url 'tags:listar_tags' %}">Tags</a>
+                <a href="{% url 'noticias:perfil' %}">Perfil</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container main-content">
+        {% if messages %}
+            <div class="messages" aria-live="polite">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}" role="status">
+                        <span class="alert-icon" aria-hidden="true">
+                            {% if 'success' in message.tags %}✓{% elif 'error' in message.tags %}!{% else %}i{% endif %}
+                        </span>
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

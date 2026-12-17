@@ -1,0 +1,116 @@
+body {
+    margin: 0;
+    color: #222;
+    background: #f5f5f5;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 90%;
+    max-width: 980px;
+    margin: auto;
+}
+
+.site-header {
+    background: white;
+    border-bottom: 1px solid #ccc;
+}
+
+.header-content {
+    padding: 12px 0;
+}
+
+.brand {
+    color: #222;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.main-nav {
+    margin-top: 8px;
+}
+
+.main-nav a {
+    margin-right: 12px;
+    color: #555;
+}
+
+.main-content {
+    padding: 20px 0;
+}
+
+.page-heading {
+    margin-bottom: 20px;
+}
+
+.eyebrow,
+.subtitle,
+.muted {
+    color: #666;
+}
+
+.item-grid,
+.news-list {
+    padding: 0;
+}
+
+.item-card,
+.news-card,
+.form-card,
+.confirmation-card,
+.empty-state,
+.alert {
+    display: block;
+    margin-bottom: 12px;
+    padding: 12px;
+    background: white;
+    border: 1px solid #ccc;
+}
+
+.item-card {
+    color: #222;
+    text-decoration: none;
+}
+
+.tag {
+    display: inline-block;
+    margin-right: 4px;
+    padding: 2px 6px;
+    background: #eee;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #bbb;
+}
+
+.button {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 8px 12px;
+    color: #222;
+    background: white;
+    border: 1px solid #bbb;
+    text-decoration: none;
+}
+
+.button-primary {
+    color: white;
+    background: #555;
+}
+
+.button-danger {
+    color: white;
+    background: #b33;
+}
+
+.field-error,
+.form-errors,
+.delete-warning {
+    color: #b33;
+}

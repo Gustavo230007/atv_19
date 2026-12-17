@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }} | Portal Escolar{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">{{ titulo_secao }}</p>
+        <h1>{{ titulo }}</h1>
+        <p class="subtitle">{{ descricao }}</p>
+    </div>
+    <a class="button button-primary" href="{% url url_adicionar %}">
+        <span aria-hidden="true">+</span> {{ texto_adicionar }}
+    </a>
+</section>
+
+{% if objetos %}
+<div class="item-grid">
+    {% for objeto in objetos %}
+    <a class="item-card" href="{% url url_editar objeto.pk %}">
+        <div class="card-heading">
+            <span class="card-kicker">{{ titulo_secao }}</span>
+            <span class="card-arrow" aria-hidden="true">→</span>
+        </div>
+        <h2>{{ objeto.nome|default:objeto }}</h2>
+        {% if objeto.descricao %}
+            <p>{{ objeto.descricao|truncatewords:18 }}</p>
+        {% else %}
+            <p class="muted">Sem descrição cadastrada.</p>
+        {% endif %}
+        <span class="card-link">Editar cadastro</span>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty-state">{{ mensagem_vazia }}</p>
+{% endif %}
+{% endblock %}

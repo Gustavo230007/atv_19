@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Perfil | Portal Escolar{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Área do usuário</p>
+    <h1>Perfil</h1>
+    <p class="subtitle">Informações dos perfis cadastrados.</p>
+</section>
+
+{% if perfis %}
+<div class="news-list">
+    {% for perfil in perfis %}
+    <article class="item-card">
+        <h2>{{ perfil.usuario.username }}</h2>
+        <p><strong>Usuário:</strong> {{ perfil.usuario.username }}</p>
+        <p><strong>Biografia:</strong> {{ perfil.bio|default:'Nenhuma biografia informada.' }}</p>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty-state">Nenhum perfil cadastrado.</p>
+{% endif %}
+{% endblock %}

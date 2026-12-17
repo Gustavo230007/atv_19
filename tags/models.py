@@ -1,0 +1,15 @@
+from django.db import models
+from django.utils.translation import gettext_lazy as _
+
+
+# Create your models here.
+class Tag(models.Model):
+    nome = models.CharField(_("Título da Tag"), max_length=50)
+    descricao = models.TextField(_("Descrição da Tag"), blank=True)
+
+    class Meta:
+        verbose_name = _("Tag")
+        verbose_name_plural = _("Tags")
+
+    def __str__(self):
+        return self.nome
